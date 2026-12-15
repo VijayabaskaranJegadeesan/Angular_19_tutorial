@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-structural-directives-ng-switch-vs-switch',
   imports: [],
   templateUrl: './structural-directives-ng-switch-vs-switch.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './structural-directives-ng-switch-vs-switch.component.scss'
 })
 export class StructuralDirectivesNgSwitchVsSwitchComponent {

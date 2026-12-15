@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { CustomPipe } from "../custom.pipe";
   
@@ -7,6 +7,7 @@ import { CustomPipe } from "../custom.pipe";
   selector: 'app-built-in-pipes',
   imports: [CommonModule, CustomPipe],
   templateUrl: './built-in-pipes.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './built-in-pipes.component.scss'
 })
 export class BuiltInPipesComponent {

@@ -1,9 +1,10 @@
-import { Component, linkedSignal, signal } from '@angular/core';
+import { Component, linkedSignal, signal, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-linked-signal',
   imports: [],
   templateUrl: './linked-signal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './linked-signal.component.scss'
 })
 export class LinkedSignalComponent {

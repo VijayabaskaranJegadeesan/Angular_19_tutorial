@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-structural-directives-ngif-vs-if',
   imports: [FormsModule],
   templateUrl: './structural-directives-ngif-vs-if.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './structural-directives-ngif-vs-if.component.scss'
 })
 export class StructuralDirectivesNgifVsIfComponent {

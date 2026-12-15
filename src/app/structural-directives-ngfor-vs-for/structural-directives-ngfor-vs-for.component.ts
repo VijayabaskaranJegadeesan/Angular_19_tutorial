@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-structural-directives-ngfor-vs-for',
   imports: [],
   templateUrl: './structural-directives-ngfor-vs-for.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './structural-directives-ngfor-vs-for.component.scss'
 })
 export class StructuralDirectivesNgforVsForComponent {
