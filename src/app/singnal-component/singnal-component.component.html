@@ -1,12 +1,19 @@
-<p>singnal-component works!</p>
-<p> Effect function whenever the value change in signal</p>
-<p> Computed function whenever 
-    the value change in signal and computed function</p>
+<div class="container text-center mt-4">
+  <h3>Signals: signal(), computed() and effect()</h3>
 
+  <ul class="list-unstyled text-muted">
+    <li><b>signal()</b> holds a value you can change with <code>set()</code> or <code>update()</code>.</li>
+    <li><b>computed()</b> derives a read-only value and recalculates when its signals change.</li>
+    <li><b>effect()</b> runs a side effect whenever a signal it reads changes (open the browser console).</li>
+  </ul>
 
-<div align="center">
-  <button (click)="incrementNormalCounter()">Increment</button> 
-    <p> {{counter()}}</p> 
-    <!-- <p> counter value {{normalCounter}}</p> -->
+  <div class="m-3">
+    <button class="btn btn-secondary m-1" (click)="decrement()">- Decrement</button>
+    <button class="btn btn-primary m-1" (click)="increment()">+ Increment</button>
+    <button class="btn btn-outline-danger m-1" (click)="reset()">Reset</button>
+  </div>
+
+  <p>counter (signal): <b>{{ counter() }}</b></p>
+  <p>doubleCounter (computed): <b>{{ doubleCounter() }}</b></p>
+  <p>isEven (computed): <b>{{ isEven() }}</b></p>
 </div>
-
