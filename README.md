@@ -1,6 +1,6 @@
-# Angular19Tutorial
+# Angular22Tutorial
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.3.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.3 and has since been upgraded to Angular 22.
 
 ## Development server
 

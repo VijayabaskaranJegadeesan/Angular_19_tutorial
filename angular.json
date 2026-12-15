@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Angular_19_tutorial": {
+    "Angular_22_tutorial": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/angular-19-tutorial",
+            "outputPath": "dist/angular-22-tutorial",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -70,10 +70,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Angular_19_tutorial:build:production"
+              "buildTarget": "Angular_22_tutorial:build:production"
             },
             "development": {
-              "buildTarget": "Angular_19_tutorial:build:development"
+              "buildTarget": "Angular_22_tutorial:build:development"
             }
           },
           "defaultConfiguration": "development"

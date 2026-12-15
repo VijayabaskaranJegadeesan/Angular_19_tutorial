@@ -1,8 +1,8 @@
-# Copilot Instructions for Angular 19 Tutorial Project
+# Copilot Instructions for Angular 22 Tutorial Project
 
 ## Architecture Overview
 
-This is an Angular 19 standalone application with Server-Side Rendering (SSR) using Angular Universal.
+This is an Angular 22 standalone application with Server-Side Rendering (SSR) using `@angular/ssr`.
 
 - **Bootstrap**: Uses standalone component architecture via `bootstrapApplication()` in [src/main.ts](../src/main.ts)
 - **Components**: All components use standalone imports (no NgModule). See [app.component.ts](../src/app/app.component.ts) for reference
@@ -20,7 +20,7 @@ This is an Angular 19 standalone application with Server-Side Rendering (SSR) us
 
 ### Styling
 - Global styles: [src/styles.scss](../src/styles.scss)
-- Component styles: Use `styleUrl` (singular) not `styleUrls` in Angular 19
+- Component styles: Use `styleUrl` (singular) not `styleUrls`
 - SCSS is the project standard
 
 ### Routing
@@ -37,26 +37,31 @@ This is an Angular 19 standalone application with Server-Side Rendering (SSR) us
 
 ### Running the Application
 - **Dev server**: `npm start` or `ng serve` → http://localhost:4200
-- **SSR mode**: Build first with `ng build`, then `npm run serve:ssr:Angular_19_tutorial`
+- **SSR mode**: Build first with `ng build`, then `npm run serve:ssr:Angular_22_tutorial`
 - **Watch mode**: `npm run watch` for continuous development builds
 - **Tests**: `npm test` runs Karma/Jasmine unit tests
 
 ### SSR Development
-- Express server serves from `dist/angular-19-tutorial/server/server.mjs` after build
+- Express server serves from `dist/angular-22-tutorial/server/server.mjs` after build
 - Add REST API endpoints in [src/server.ts](../src/server.ts) before the Angular catch-all route
 - Server handles both static files (`/browser`) and SSR rendering
 
 ### Build Output
-- Output directory: `dist/angular-19-tutorial/`
-- Browser bundle: `dist/angular-19-tutorial/browser/`
-- Server bundle: `dist/angular-19-tutorial/server/`
+- Output directory: `dist/angular-22-tutorial/`
+- Browser bundle: `dist/angular-22-tutorial/browser/`
+- Server bundle: `dist/angular-22-tutorial/server/`
 - Budget limits: 500kB warning, 1MB error for initial bundle
 
-## Angular 19 Specific Features
+## Angular 22 Specific Features
+
+### Change Detection
+- Angular 22 defaults components to OnPush. Existing components set `changeDetection: ChangeDetectionStrategy.Eager` to keep the pre-22 behavior.
+- New components get OnPush by default: use signals (or `ChangeDetectionStrategy.Eager`) when plain class properties must refresh the view.
 
 ### Event Replay (Hydration)
-- Enabled via `provideClientHydration(withEventReplay())` in [app.config.ts](../src/app/app.config.ts)
+- Enabled via `provideClientHydration(withEventReplay(), withNoIncrementalHydration())` in [app.config.ts](../src/app/app.config.ts)
 - Captures user events during SSR hydration and replays them after app becomes interactive
+- `withNoIncrementalHydration()` opts out of incremental hydration, keeping the pre-22 behavior
 
 ### Zone Coalescing
 - `provideZoneChangeDetection({ eventCoalescing: true })` optimizes change detection by batching events

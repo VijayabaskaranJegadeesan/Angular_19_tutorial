@@ -1,5 +1,5 @@
 {
-  "name": "angular-19-tutorial",
+  "name": "angular-22-tutorial",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:Angular_19_tutorial": "node dist/angular-19-tutorial/server/server.mjs"
+    "serve:ssr:Angular_22_tutorial": "node dist/angular-22-tutorial/server/server.mjs"
   },
   "private": true,
   "dependencies": {
