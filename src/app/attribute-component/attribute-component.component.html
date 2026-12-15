@@ -1,0 +1,42 @@
+<p>attribute-component ngClass works!</p>
+
+
+<div class="row text-center pt-3">
+  <div class="col-4">
+    <h3 [ngClass]="textColor">This first text is styled using
+         ngClass directive!</h3>
+
+    <button class="btn btn-primary m-2"
+      (click)="changeColor('text-success')">Success</button>
+    <button class="btn btn-danger m-2"
+      (click)="changeColor('text-danger')">Danger</button>
+    <button class="btn btn-warning m-2"
+      (click)="changeColor('text-warning')">Warning</button>
+  </div>
+
+   <div class="col-4">
+    <h3 [ngClass]="isTextGreen ? 'text-success' : 'text-danger'">This second text is styled 
+        using ngClass directive!</h3>
+        <br> isTextGreen value is {{isTextGreen}} <br>
+   <label><input type="checkbox" 
+      (change)="isTextGreen = !isTextGreen"/> Toggle Text Color </label>
+  </div>
+
+   <div class="col-4">
+    <h3 [ngClass]="userClass">This third text is styled 
+        using ngClass directive!</h3>
+       
+   <label><input type="text"  [(ngModel)]="userClass" placeholder="Ex: text-success"
+      />  </label>
+  </div>
+</div>
+
+<div class="row text-center pt-3">
+  <div class="col-4">
+    <h3 [ngStyle]="{'color': styleColor, 'font-weight':'lighter'}"> ngStyle -Attribute</h3>
+    <button class="btn btn-warning m-2"
+      (click)="changeColorStyle('orange')">Change to Orange</button>
+    <button class="btn btn-danger m-2"
+      (click)="changeColorStyle('red')">Change to Red</button>
+  </div>
+</div>

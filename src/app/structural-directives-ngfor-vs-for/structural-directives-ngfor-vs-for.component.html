@@ -1,0 +1,88 @@
+
+<!-- Mandatory tracking function -->
+<!-- No explicit imports needed Ex: *ngFor -->
+
+<div class="row text-center">
+  <div class="col-12 m-5">
+    <h3>Structural Directives: *ngFor vs for</h3>
+  </div>
+
+  <div class="row text-center">
+   <div class="col-4">
+    <select aria-label="Employee selection">
+     <!-- <option value="" disabled selected>Select Employee</option>
+      <option *ngFor="let emp of employees" [value]="emp.id">
+        {{ emp.name }} - {{ emp.email }} </option> -->
+
+        @for(emp of employees; track emp.id) {
+          <option [value]="emp.id">
+            {{ emp.name }} - {{ emp.email }}
+          </option>
+
+        }
+     </select>  
+</div>
+
+    <div class="col-8">
+     <table class="table table-bordered">
+        <thead>
+          <tr>
+             <th>ID</th>
+             <th>Name</th>
+             <th>Email</th>
+             <th>Position</th>
+             <th>Department</th>
+          </tr> 
+           <!-- @for(header of ['ID', 'Name', 'Email', 'Position', 'Department']; track header;) {
+                <th>{{ header }}</th>
+            } -->
+        </thead>
+        <tbody>
+          <!--<tr *ngFor="let emp of employees">
+             <td>{{ emp.id }}</td>
+             <td>{{ emp.name }}</td>
+             <td>{{ emp.email }}</td>
+             <td>{{ emp.position }}</td>
+             <td>{{ emp.dept }}</td>
+          </tr>-->
+            @for(emp of employees; track emp.id) {
+                <tr>
+                    <td>{{ emp.id }}</td>
+                    <td>{{ emp.name }}</td>
+                    <td>{{ emp.email }}</td>
+                    <td>{{ emp.position }}</td>
+                    <td>{{ emp.dept }}</td>
+                </tr>
+            }
+        </tbody>
+     </table>
+
+  </div>
+
+  <div class="col-4">
+    <!--<ul>
+        <li *ngFor="let company of companyList">
+            {{ company }}
+        </li> 
+    </ul>-->
+      <ul>
+      @for(company of ['Google', 'Microsoft', 'Apple', 'Amazon']; track company) {
+         <li>{{ company }}</li>
+      }
+      </ul>
+
+      <ol>
+      @for(c of companyList; track c; let f=$first, l=$last, e=$even, o=$odd) {
+       @if(f == true) {
+         <li style="color: green;"> First Element: {{ c }} </li>
+       } @else if(l == true) {
+        <li style="color: red;"> Last Element: {{ c }}</li>
+        }@else {
+            <li> {{ c }} </li>
+        }
+    }
+        </ol>
+  </div>
+
+  </div>
+</div>

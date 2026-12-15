@@ -1,0 +1,33 @@
+<div align="left">
+  <div>
+    <h3>1.Interpolation </h3>
+    <p>
+      <b>{{ name }} {{ topic }} </b>
+    </p>
+
+    <h3>2.Property Binding</h3>
+    <input type="text" [value]="name" />
+  </div>
+  <div style="height: 160px; width: 250px">
+    <img [src]="imageUrl" alt="Angular logo" style="height: 150px; width: 250px" />
+  </div>
+
+    <div>
+    <h3>3.Event Binding (test)</h3>
+    <button (click)="onSave($event)" >Save</button>
+  </div>
+
+  <div> 
+    <select (change)="onSelect($event)" title="Select Framework">
+      <option value="Angular">Angular</option>
+      <option value="React">React</option>
+      <option value="Vue">Vue</option>
+    </select>
+  </div>
+
+  <div>
+    <h3>4.Two Way Data Binding</h3>
+    <input type="text" [(ngModel)]="random" />
+    <p>Your name is: {{ random }}</p>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+
+<div class="m-3">
+    <h6>Mobile Number: {{ mobileNumber | custom }}</h6>
+    <h6>Customized Format : - Current Date: {{ currentDate | custom:'date' }}</h6>
+
+    <h3 class ="text-primary m-3"> String Type Pipes</h3>
+    <h4>uppercase: {{ angularPipes | uppercase}}</h4>
+    <h4>lowercase: {{ angularPipes | lowercase}}</h4>
+    <h4>titlecase: {{ angularPipes | titlecase}}</h4>
+    <h4>slice(4,8): {{ angularPipes | slice:4:8}}</h4>
+    <h4>slice(4): {{ angularPipes | slice:4}} </h4>
+    <h4>slice(4:-10): {{ angularPipes | slice:4:-10}} </h4>
+    <h4>slice(-10): {{ angularPipes | slice:-10}} </h4>
+    <h4>replace 'pipes' with 'PIPE': {{ angularPipes.replace(  'pipes', 'PIPE') }}</h4>
+   <!-- <h4>replaceAll 'a' with '@': {{ angularPipes.replaceAll(  'a', '@') }}</h4> --> 
+    <h3 class ="text-primary m-3"> Array Type Pipes</h3>
+    <!-- Output: [2,3,4,5] removes first and last element -->
+    <h4>Slice(1:-1) : {{[1,2,3,4,5,6] | slice: 1:-1}}</h4> 
+    <h4>Jsonpipe: {{ personData | json }}</h4>
+    <pre>{{ personData | json }}</pre>
+    <h3> Date Pipes</h3>
+    <h4>Short Date: {{ personData.dob | date:'short' }}</h4>
+    <h4>Medium Date: {{ personData.dob | date:'medium' }}</h4>
+    <h4>Long Date: {{ personData.dob | date:'long' }}</h4>
+    <h4>Full Date: {{ personData.dob | date:'full' }}</h4>
+    <h4>Short DateTime: {{ personData.dob | date:'shortDate' }}</h4>
+    <h4>Medium DateTime: {{ personData.dob | date:'mediumDate' }}</h4>
+    <h4>Long DateTime: {{ personData.dob | date:'longDate' }}</h4>
+    <h4>Full DateTime: {{ personData.dob | date:'fullDate' }}</h4>
+
+    <h3 class ="text-primary m-3"> Number Pipes</h3>
+    <h4>DecimalPipe: {{ 12345.6789 | number:'1.2-2' }}</h4>
+    <h4>PercentPipe: {{ 0.123 | percent }}</h4>
+    <h4>CurrencyPipe: {{ 12345.6789 | currency:'USD' }}</h4>
+     <h4>CurrencyPipe: {{ 12345.6789 | currency:'INR' }}</h4>
+      <h4>CurrencyPipe: {{ 12345.6789 | currency:'EUR' }}</h4>
+      <h4> test: {{personData.dob | date| uppercase}}</h4>
+
+      <h3> Async Pipe</h3>
+
+      <h4> Asyncpipe:
+        <ul>
+              @for(item of items | async; track item) {
+                    <li>{{ item }}</li>
+              }
+        </ul>
+      </h4>
+    
+</div>

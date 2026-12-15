@@ -1,0 +1,31 @@
+<p>structural-directives-ng-switch-vs-switch works!</p>
+
+<div class="row text-center">
+  <h3>Using *ngSwitch</h3>
+  <div class="col-12">
+    <button class="btn btn-success m-2" (click)="setGrade(1)">1st Grade</button>
+    <button class="btn btn-primary m-2" (click)="setGrade(2)">2nd Grade</button>
+    <button class="btn btn-warning m-2" (click)="setGrade(3)">3rd Grade</button>
+  </div>  
+  <!--<div [ngSwitch]="grade" class="m-3">
+    <p *ngSwitchCase="1">Congratulations on your outstanding achievement! - First Grade</p>
+    <p *ngSwitchCase="2">Congratulations on your outstanding achievement! - Second Grade</p>
+    <p *ngSwitchCase="3">Congratulations on your outstanding achievement! - Third Grade</p>
+    <p *ngSwitchDefault>Needs Improvement</p>
+  </div> -->
+
+   <div class="m-3">
+
+    @switch (grade) {
+      @case(1) {
+        <p>Congratulations on your outstanding achievement! - First Grade</p>
+      }@case (2) {
+        <p>Congratulations on your outstanding achievement! - Second Grade</p>
+      }@case (3) {
+        <p>Congratulations on your outstanding achievement! - Third Grade</p>
+      }@default {
+        <p>Needs Improvement</p>
+      }
+    }
+    </div>
+</div>
