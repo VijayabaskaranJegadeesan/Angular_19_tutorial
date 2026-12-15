@@ -1,9 +1,8 @@
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-structural-directives-ngfor-vs-for',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './structural-directives-ngfor-vs-for.component.html',
   styleUrl: './structural-directives-ngfor-vs-for.component.scss'
 })
